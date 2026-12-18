@@ -253,3 +253,6 @@ dialog .pad>.kpk+.pic{align-items:flex-start}dialog .pad>.kpk+.pic>div{padding-t
 .pon2{margin:0 0 14px;background:var(--card);border:0}.pon2 .pal{color:var(--mut)}.pon2 .cer .av{border-color:var(--card)}dialog .pgr{margin:0}dialog .psw{background:var(--card)}
 .rozg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.rozb{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 2px;background:var(--card);border-radius:14px;border:2px solid transparent;min-height:0}.rozb[aria-pressed=true]{border-color:var(--tint)}.rozb small{font-size:12px;color:var(--mut)}
 dialog .psb{margin:18px 0 8px}dialog .grp{margin-left:0;margin-right:0}.pon2 .pad2 .yon:not([class*=pr-]){color:var(--red)}
+/* Premium üst kart: daha küçük */
+.phero{padding:14px 14px 12px;border-radius:20px}.phero h2{font-size:22px;display:flex;align-items:center;gap:7px;margin:0 0 2px}.phero h2 .ic{width:22px;height:22px;color:#ffd76a;flex:none}.phero>p{font-size:13.5px}.phero .pon{margin-top:10px;padding:8px 10px;border-radius:14px}.phero .pad2{font-size:15.5px}.phero .pal{font-size:12.5px}
+.pfiy{padding-top:12px}.pfy{padding:9px 12px}.pfy b{font-size:18px}.palb{min-height:46px;margin-top:10px;font-size:16px}.pbit{margin-top:8px}
