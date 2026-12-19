@@ -261,3 +261,23 @@ dialog .psb{margin:18px 0 8px}dialog .grp{margin-left:0;margin-right:0}.pon2 .pa
 .dmail{background:var(--card);border-radius:14px;padding:12px 14px;margin:12px 0}.dmail span{display:block;font-size:12.5px;color:var(--mut)}.dmail b{font-size:16px;user-select:all;-webkit-user-select:all;word-break:break-all}.dbtn{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}.dbtn .ic{width:20px;height:20px}
 .kvkk{background:var(--card);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.45;color:var(--mut)}.kvkk b{color:var(--ink)}.kvkk ul{margin:6px 0 8px;padding-left:18px}.kvkk li{margin:3px 0}.kvkk>a{font-weight:700}
 a.satir{color:var(--ink);text-decoration:none}
+
+/* Premium 3. aşama: renk temaları, kaydedilenler, hediye */
+:root[data-renk=gul]{--bg:#fbf1f5;--tint:#b02a63;--tint2:#f9e1eb;--sep:#efdde5;--fill:#f7e9ef;--srch:#f2e2e9}
+:root[data-renk=gul][data-tema=koyu]{--bg:#140a0f;--tint:#e0558d;--tint2:#3b1727;--sep:#42303a;--fill:#33222b;--srch:#24171e;--card:#24171e;--bar:#24171ef0;--off:#33222b;--bub:#33222b;--xbg:#33222b;--sep2:#42303a;--dis:#140a0f}
+:root[data-renk=zumrut]{--bg:#eef7f2;--tint:#0f7a55;--tint2:#d9f0e5;--sep:#d5e6dd;--fill:#e6f1eb;--srch:#dcebe3}
+:root[data-renk=zumrut][data-tema=koyu]{--bg:#07110d;--tint:#21a074;--tint2:#10382a;--sep:#2b3d35;--fill:#1f2f28;--srch:#14211b;--card:#14211b;--bar:#14211bf0;--off:#1f2f28;--bub:#1f2f28;--xbg:#1f2f28;--sep2:#2b3d35;--dis:#07110d}
+:root[data-renk=erguvan]{--bg:#f4f0fc;--tint:#6a3fd0;--tint2:#e8dffb;--sep:#e2daf0;--fill:#eee8f8;--srch:#e7e0f4}
+:root[data-renk=erguvan][data-tema=koyu]{--bg:#0e0a17;--tint:#9672f2;--tint2:#2b1f4d;--sep:#383049;--fill:#2a2338;--srch:#1c1728;--card:#1c1728;--bar:#1c1728f0;--off:#2a2338;--bub:#2a2338;--xbg:#2a2338;--sep2:#383049;--dis:#0e0a17}
+:root[data-renk=cay]{--bg:#faf2ec;--tint:#a23c1a;--tint2:#f8e1d6;--sep:#ecddd3;--fill:#f5eae3;--srch:#efe1d8}
+:root[data-renk=cay][data-tema=koyu]{--bg:#140c08;--tint:#dc6b41;--tint2:#401e11;--sep:#43342c;--fill:#33261f;--srch:#241a15;--card:#241a15;--bar:#241a15f0;--off:#33261f;--bub:#33261f;--xbg:#33261f;--sep2:#43342c;--dis:#140c08}
+:root[data-renk=okyanus]{--bg:#ecf6f8;--tint:#0b6f86;--tint2:#d5edf2;--sep:#d3e4e8;--fill:#e3f0f3;--srch:#d9eaee}
+:root[data-renk=okyanus][data-tema=koyu]{--bg:#071113;--tint:#2693ae;--tint2:#0f3640;--sep:#2a3c41;--fill:#1e2e32;--srch:#132024;--card:#132024;--bar:#132024f0;--off:#1e2e32;--bub:#1e2e32;--xbg:#1e2e32;--sep2:#2a3c41;--dis:#071113}
+:root[data-renk] .scroll [aria-pressed=true]{background:var(--tint);color:#fff}:root[data-renk] #fab{box-shadow:0 8px 20px #0004}:root[data-renk] :focus-visible{outline-color:var(--tint)}
+.act .kyt{padding:0 7px}.act .kyt.on{color:var(--tint)}.kyz{font-size:12.5px;color:var(--mut);margin:0 0 4px}
+.tmg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tmk{display:block;text-align:left;background:var(--card);border-radius:16px;padding:7px 7px 9px;box-shadow:0 0 0 1px var(--sep)}.tmk[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--x)}
+.tmo{height:78px;border-radius:11px;padding:9px;display:flex;flex-direction:column;gap:6px}.tmo i{display:block;border-radius:5px;height:18px;width:60%;background:#fff}.tmo i:first-child{height:8px;width:38%;background:var(--x)}.tmo i:last-child{height:15px;width:100%;margin-top:auto;background:var(--x)}
+.tma{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin:8px 4px 0;font-size:14.5px}.tma small{color:var(--mut);font-size:12px;font-weight:500}
+.hgb{flex:1}.hgb[aria-pressed=true]{background:var(--tint);color:#fff}
+.hdk{margin:4px 14px 14px;border-radius:22px;padding:22px 18px 18px;text-align:center;color:#fff;background:radial-gradient(120% 90% at 15% 0%,#3a2a8a,#1b1440 50%,#0b1a3a)}.hdk>.ic{width:44px;height:44px;color:#ffd76a;stroke-width:1.5;margin:0 auto}.hdk h3{font-size:21px;margin:6px 0 2px}.hdk p{font-size:15px;line-height:1.4;color:#ffffffd9}
+.hdk blockquote{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:#ffffff17;border:1px solid #ffffff2b;font-size:15px;line-height:1.4;overflow-wrap:anywhere}.hdk blockquote small{display:block;margin-top:4px;color:#ffffffb3}.hdk .hdb{font-size:13.5px;margin-top:12px}.hdk button{width:100%;min-height:48px;margin-top:14px;border-radius:14px;background:#fff;color:#1b1440;font-weight:700;font-size:16px}.hdk .hdz{display:block;margin-top:10px;color:#ffffff99}
