@@ -256,3 +256,8 @@ dialog .psb{margin:18px 0 8px}dialog .grp{margin-left:0;margin-right:0}.pon2 .pa
 /* Premium üst kart: daha küçük */
 .phero{padding:14px 14px 12px;border-radius:20px}.phero h2{font-size:22px;display:flex;align-items:center;gap:7px;margin:0 0 2px}.phero h2 .ic{width:22px;height:22px;color:#ffd76a;flex:none}.phero>p{font-size:13.5px}.phero .pon{margin-top:10px;padding:8px 10px;border-radius:14px}.phero .pad2{font-size:15.5px}.phero .pal{font-size:12.5px}
 .pfiy{padding-top:12px}.pfy{padding:9px 12px}.pfy b{font-size:18px}.palb{min-height:46px;margin-top:10px;font-size:16px}.pbit{margin-top:8px}
+/* Yasal: abonelik bağlantıları, destek, kayıt aydınlatma */
+.pyas{text-align:center;font-size:12px;color:var(--mut);margin:6px 20px 0}.pyas a,.pyas button{color:var(--mut);text-decoration:underline;font-size:12px;font-weight:400;background:none;border:0;padding:0;min-height:0;display:inline;width:auto}
+.dmail{background:var(--card);border-radius:14px;padding:12px 14px;margin:12px 0}.dmail span{display:block;font-size:12.5px;color:var(--mut)}.dmail b{font-size:16px;user-select:all;-webkit-user-select:all;word-break:break-all}.dbtn{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}.dbtn .ic{width:20px;height:20px}
+.kvkk{background:var(--card);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.45;color:var(--mut)}.kvkk b{color:var(--ink)}.kvkk ul{margin:6px 0 8px;padding-left:18px}.kvkk li{margin:3px 0}.kvkk>a{font-weight:700}
+a.satir{color:var(--ink);text-decoration:none}
