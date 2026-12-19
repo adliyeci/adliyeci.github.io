@@ -292,3 +292,14 @@ a.satir{color:var(--ink);text-decoration:none}
 dialog article.ynt{padding-left:61px;position:relative}dialog article.ynt::before{content:"";position:absolute;left:32px;top:0;bottom:0;border-left:2px solid var(--sep)}.kmy{color:var(--tint);font-weight:600}.act .ynb{font-weight:700;color:var(--ink)}
 .ynk{display:flex;align-items:center;gap:8px;padding:4px 4px 4px 14px;border-radius:14px;background:var(--tint2);font-size:14.5px}.ynk span{flex:1;min-width:0;overflow-wrap:anywhere}.ynk button{width:44px;min-height:44px;padding:0;display:grid;place-items:center;border-radius:50%}.ynk .ic{width:18px;height:18px}
 .parla{animation:parla 2.4s ease-out}@keyframes parla{0%,40%{background:var(--tint2)}}@media(prefers-reduced-motion:reduce){.parla{animation-timing-function:step-end}}
+
+/* Masam çizimi: buhar, yıldız, bulut */
+.esy{color:var(--ink)}
+.buh path{opacity:0;animation:buh 3.2s ease-in-out infinite}
+.buh path+path{animation-delay:1.5s}
+.ylz{animation:ylz 3s ease-in-out infinite}
+.blt{animation:blt 16s ease-in-out infinite alternate}
+@keyframes buh{0%{opacity:0;transform:translateY(5px)}45%{opacity:.65}100%{opacity:0;transform:translateY(-7px)}}
+@keyframes ylz{50%{opacity:.25}}
+@keyframes blt{to{transform:translateX(26px)}}
+@media(prefers-reduced-motion:reduce){.buh path,.ylz,.blt{animation:none}.buh path{opacity:.5}}
