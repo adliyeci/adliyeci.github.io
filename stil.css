@@ -307,3 +307,26 @@ dialog article.ynt{padding-left:61px;position:relative}dialog article.ynt::befor
 .yzg{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:grid;align-content:start;gap:12px;padding:14px 16px}#yz{border:0;border-radius:0;box-shadow:none;padding:0;background:none;font-size:18px;line-height:1.4;min-height:96px;resize:none;overflow:hidden}
 .yzalt{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 16px calc(6px + env(safe-area-inset-bottom,0px));border-top:.5px solid var(--sep);background:var(--card)}.yzalt select{width:auto;min-height:44px;padding:6px 12px;background:var(--fill);border:0}.yzalt .ysay{margin:0}
 .arls{padding-top:6px}.arls:empty{display:none}
+
+/* ---------- Lacivert görünüm (20 Aralık 2026): lacivert başlık, düz beyaz sayfa, sarı vurgu ---------- */
+:root{--tint:#12306b;--tint2:#e9eef8;--ustr:#0b1a3a;--say:#fff;--grpz:#f4f6fb;--vur:#ffc81f;--vuri:#0b1a3a;--cip:#f1f3f8;--cipi:#55607a;--cips:#0b1a3a}
+:root[data-tema=koyu]{--say:#000;--grpz:#1c1c1e;--cip:#1c1c1e;--cipi:#a5a5ad;--cips:#5b8cff;--tint:#5b8cff;--tint2:#1a2747}
+:root[data-renk]{--say:var(--bg);--grpz:var(--card);--cip:var(--card);--cipi:var(--mut);--cips:var(--tint);--vur:var(--tint);--vuri:#fff}
+:root[data-renk=gul]{--ustr:#5c1233}:root[data-renk=zumrut]{--ustr:#073f2c}:root[data-renk=erguvan]{--ustr:#321c6b}:root[data-renk=cay]{--ustr:#55200e}:root[data-renk=okyanus]{--ustr:#053c49}
+header{position:relative;flex:none;gap:4px;padding:10px 10px 30px 18px;min-height:84px;background:var(--ustr)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:23px;border-radius:22px 22px 0 0;background:var(--say)}
+header .lt{flex:1;padding:0;font-size:27px;color:#fff}header .ust{width:44px;color:#fff}header~main{background:var(--say)}
+.hs,button.hs{display:flex;flex-direction:row;flex-wrap:wrap;gap:0 5px;width:100%;min-height:36px;margin:0;padding:0 18px;border:0;border-radius:0;background:none;box-shadow:none;align-items:center;font-size:13.5px;white-space:normal;color:var(--mut)}
+.hs1{font-size:13.5px;font-weight:400;letter-spacing:0;text-transform:none}.hs1 .hsn{display:none}.hs1::after{content:"·";margin-left:-2px}.hs2,.hs2 b{font-size:13.5px;font-weight:600;color:var(--mut)}
+.scroll:not(.hlks){padding:6px 16px 10px}.scroll:not(.hlks) button{min-height:40px;padding:0 16px;background:var(--cip);color:var(--cipi);box-shadow:none}.scroll:not(.hlks) [aria-pressed=true],:root[data-renk] .scroll:not(.hlks) [aria-pressed=true]{background:var(--cips);color:#fff}
+main article:not(.one,.match){margin:0;padding:15px 18px 7px;border-radius:0;background:none;border-bottom:.5px solid var(--sep)}article .who2 .k{display:none}article .x{color:#a2a6b0}
+.act .pay{margin:0;color:var(--mut)}.act .kyt{margin-left:auto}
+#fab{border-radius:20px;background:var(--vur);color:var(--vuri);box-shadow:0 10px 24px #0b1a3a40}
+nav .prt .ic{color:inherit}nav button,nav .prt{color:#80889a}nav [aria-current],nav .prt[aria-current]{color:var(--tint);font-weight:700}nav [aria-current]::after{content:"";position:absolute;bottom:1px;width:18px;height:3px;border-radius:3px;background:var(--vur)}nav button{padding-bottom:8px}
+main .grp{background:var(--grpz);border-radius:18px}main .srch{background:var(--cip);min-height:44px}.masak{margin-top:4px}
+.satir .ri{width:26px;background:none!important;color:var(--ink)}.satir .ri .ic{width:23px;height:23px;stroke-width:1.8}.satir+.satir::before{left:52px}
+.duzb{background:var(--ustr);border-radius:16px}:root[data-tema=koyu] .duzb{background:var(--tint)}
+.kim{padding-bottom:8px}.kim .kul2{margin:0}
+.say4{display:flex;justify-content:center;flex-wrap:wrap;gap:0 22px;padding:0 12px 8px;font-size:15px;color:var(--mut)}.say4>*{display:flex;align-items:center;gap:4px;min-height:44px;padding:0;font-weight:400}.say4 b{color:var(--ink);font-weight:700}
+.top .pnk{margin:0 4px 0 auto;background:none;width:44px;height:44px;display:grid;place-items:center}.top .pnk .ic{width:22px;height:22px}.pmn{display:grid;gap:10px}.pmn[hidden]{display:none}
+dialog .satir .sp{text-align:left;padding:8px 0}
