@@ -384,6 +384,7 @@ let dokun=Date.now();for(const o of ['pointerdown','keydown','wheel','touchmove'
 const nabiz=()=>{if(!document.hidden&&B&&Date.now()-dokun<12e4)return api('nabiz').catch(()=>{})};
 async function yokla(){if(!document.hidden&&B&&!dlg.open)try{const n=B.bildirim+'/'+B.mesaj+'/'+B.istek;await benYukle();if(B&&B.bildirim+'/'+B.mesaj+'/'+B.istek!==n&&!dlg.open){if(tab==='mesaj')mesajYukle();else ciz()}}catch(e){}
  if(document.hidden||!B||tab!=='akis'||oda||dlg.open||yuk)return;try{const l=await api('akis',{p_tur:''});if(l.length&&l[0].id>(L[0]?.id||0)&&!l[0].benim&&tab==='akis'&&!oda)toast('Yeni yazılar var',()=>yukle(),'Göster')}catch(e){}}
+if(location.hostname!=='127.0.0.1')addEventListener('load',()=>navigator.serviceWorker?.register('sw.js').catch(()=>{}));
 (async()=>{if(!AYAR.url||!AYAR.anahtar||!window.supabase){giris();return}bekle('Açılıyor');
  const q=new URLSearchParams(location.search);if(q.get('ac')){ACY=q.get('ac');history.replaceState(null,'',location.pathname)}const ha=new URLSearchParams(location.hash.slice(1));if(q.get('error')||ha.get('error')){hata='Giriş tamamlanmadı. Tekrar dene.';history.replaceState(null,'',location.pathname)}
  sb=supabase.createClient(AYAR.url,AYAR.anahtar,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
