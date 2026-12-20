@@ -27,5 +27,16 @@ let hsMod=(()=>{try{const m=localStorage.getItem('sayac');return HSL.includes(m)
 const hsIc=(m=hsMod,n=Date.now())=>{const[b,s]=SAYAC[m](n);return `<span class="hs1">${b}<span class="hsn" aria-hidden="true">${HSL.map(x=>`<i${x===m?' class="on"':''}></i>`).join('')}</span></span><span class="hs2">${s}</span>`};
 const hsSatir=()=>`<button class="hs" id="hs" data-a="sayac" role="timer" aria-live="off" aria-label="Sayaç, değiştirmek için dokun">${hsIc()}</button>`;
 function hsDegis(){hsMod=HSL[(HSL.indexOf(hsMod)+1)%HSL.length];try{localStorage.setItem('sayac',hsMod)}catch(e){}const e=$('#hs');if(e){e.innerHTML=hsIc();e.classList.add('kay');setTimeout(()=>e.classList.remove('kay'),400)}}
-setInterval(()=>{const e=$('#hs');if(e&&!document.hidden)e.innerHTML=hsIc()},1000);
-// ---------- sayaç sonu ----------
+// ---------- Bugün kartı: üç sayaç yan yana; halkada kalan gün (bir günden azsa saat) ----------
+// [ad, halka içi, ekran okuyucu yazısı, dolu yüzde]
+const bgKalan=(k,top)=>{const p=Math.round(100-k/top*100);if(k>=GUN){const g=Math.ceil(k/GUN);return [g,g+' gün kaldı',p]}const s=Math.max(1,Math.ceil(k/36e5));return [s+'<small>sa</small>',s+' saat kaldı',p]};
+const BUGUN={
+ hs(n){const k=hsKalan(n);return k?['Hafta sonu',...bgKalan(k,7*GUN)]:['Hafta sonu','✓','başladı',100]},
+ tatil(n){const t=TATIL.find(t=>t[1]>n);if(!t)return['Resmî tatil','–','takvim yakında',0];const ad=t[2].replace(/ tatiline$/,'').replace(/ Bayramına$/,' Bayramı');return t[0]<=n?[ad,'✓','tatildesin',100]:[ad,...bgKalan(t[0]-n,90*GUN)]},
+ maas(n){const d=new Date(n+TRS),y=d.getUTCFullYear(),a=d.getUTCMonth();if(d.getUTCDate()===15)return['Maaş','✓','bugün',100];return['Maaş',...bgKalan(Date.UTC(y,a+(d.getUTCDate()>15),15)-TRS-n,30*GUN)]}
+};
+const BRENK={hs:'#ffc81f',tatil:'#8fb4ff',maas:'#62dc93'};
+function selam(n=Date.now()){const s=new Date(n+TRS).getUTCHours();return s<5?'İyi geceler':s<12?'Günaydın':s<18?'İyi günler':s<23?'İyi akşamlar':'İyi geceler'}
+const bugunIc=(n=Date.now())=>`<p class="bg1"><b>${selam(n)}${B?.isim||B?.ad?', '+esc(B.isim||B.ad):''}</b><span>Kaç gün kaldı?</span></p><div class="bgr">${Object.keys(BUGUN).map(m=>{const[a,s,y,p]=BUGUN[m](n);return `<div><i style="--p:${Math.max(4,Math.min(100,p))};--r:${BRENK[m]}" aria-hidden="true">${s}</i><b aria-hidden="true">${a}</b><span class="gz">${a}: ${y}</span></div>`}).join('')}</div>`;const bugunKart=()=>`<section class="bugun" id="hs" role="timer" aria-live="off" aria-label="Bugün">${bugunIc()}</section>`;
+const tarihY=()=>new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long',timeZone:'Europe/Istanbul'});
+setInterval(()=>{const e=$('#hs.bugun');if(e&&!document.hidden)e.innerHTML=bugunIc()},30000);// ---------- sayaç sonu ----------
