@@ -368,3 +368,11 @@ nav{position:absolute;z-index:4;left:14px;right:14px;bottom:calc(14px + env(safe
 header.mh{padding-bottom:4px}header.mh .hlks{flex-basis:calc(100% + 32px);margin:12px -12px 0 -20px;padding:5px 12px 4px}header.mh .hlk{color:var(--bas);font-weight:500}header.mh .hlk>.av{box-shadow:0 0 0 2.5px var(--cz0),0 0 0 5px var(--vur)}header.mh .hart{background:var(--cam2);color:var(--bas);box-shadow:inset 0 0 0 1px var(--camk),0 4px 14px var(--golg)}
 main .srch{background:var(--cam2);border-radius:22px;box-shadow:inset 0 0 0 1px var(--camk)}.t-mesaj .soh{border-radius:24px;background:var(--cam);box-shadow:inset 0 0 0 1px var(--camk),0 6px 20px var(--golg)}.t-mesaj .soh.yn{background:var(--yn)}
 main .grp{background:var(--cam);border-radius:24px;box-shadow:inset 0 0 0 1px var(--camk),0 6px 20px var(--golg)}.masak{margin:2px 14px 12px;border-radius:28px;box-shadow:0 12px 28px #0b1a3a2e}.duzb{border-radius:24px;box-shadow:0 8px 20px #0b1a3a2b}
+/* ince işler (21 Aralık 2026): yazılar yüzen menünün arkasında yumuşakça kaybolur */
+#app:has(>nav)::after{content:'';position:absolute;z-index:3;left:0;right:0;bottom:0;height:calc(128px + env(safe-area-inset-bottom,0px));background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--cz0) 85%,transparent) 50%,var(--cz0));pointer-events:none}
+/* APK açılışı: logo zıplamasın, APK'nın bıraktığı boyuttan küçülsün */
+:root.apk #acilis .a-ilk{animation:aSon .3s linear .3s both}
+:root.apk #acilis .al{animation:aKucul .42s cubic-bezier(.4,0,.2,1) .33s both}
+:root.apk #acilis .a-ust,:root.apk #acilis .a-alt{animation:none}
+:root.apk #acilis .ayaz{animation:aYaz .28s ease-out .54s both}
+@keyframes aKucul{from{transform:translate3d(var(--ax,92px),-13px,0) scale(var(--ab,2.58))}}

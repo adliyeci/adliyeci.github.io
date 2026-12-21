@@ -12,6 +12,10 @@ const AC=(()=>{
  function basla(){if(basladi||!a.isConnected)return;basladi=true;clearTimeout(z);renk('#0b1a3a');
   if(mod==='giris'){olc();app.classList.add('saydam','gel')}a.className=mod;z=setTimeout(son,mod==='giris'?GIRIS:SUPUR)}
  const sirala=()=>{clearTimeout(z);z=setTimeout(basla,Math.max(0,ILK-(performance.now()-t0)))};
+ // APK'dan açılınca logo, APK'nın açılış ekranındaki boyutta ve yerde başlar; tek hareketle küçülür
+ if(D.referrer.startsWith('android-app://com.adliyece.app')){const e=D.documentElement,yer=()=>{const g=a.querySelector('.a-logo');if(!g)return;
+   a.style.setProperty('--ax',(g.offsetWidth/2-42)+'px');a.style.setProperty('--ab',(.526*a.clientWidth/83.6).toFixed(3))};
+  e.classList.add('apk');yer();D.fonts?.addEventListener('loadingdone',()=>{if(!basladi)yer()})}
  renk('#1f4fd8');a.addEventListener('click',()=>{if(mod&&!bitti){basladi=true;son()}});
  z=setTimeout(()=>{if(!mod){mod='ak';basla()}},3000);
  addEventListener('resize',()=>{if(mod==='giris'&&a.isConnected)olc()});
