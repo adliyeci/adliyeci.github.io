@@ -343,6 +343,14 @@ document.addEventListener('touchstart',e=>{const m=e.target.closest?.('#m'),p=e.
 document.addEventListener('touchmove',e=>{if(!cek)return;const p=e.touches[0],dx=p.clientX-cek.x,dy=p.clientY-cek.y;if(!cek.ok){if(dy<=0||Math.abs(dx)>dy){cek=null;return}cek.ok=1}if(e.cancelable)e.preventDefault();cek.d=Math.max(0,Math.min(96,dy*.5));cekCiz(cek.d,cek.d>=60?'Bırak, yenilensin':'Yenilemek için çek')},{passive:false});
 document.addEventListener('touchend',()=>{const c=cek;cek=null;if(!c?.ok)return;if(c.d<60)return cekSil();cekYenile()});
 document.addEventListener('touchcancel',()=>{if(cek?.ok)cekSil();cek=null});
+// Sağa sola kaydırınca bölüm değişir. Sola: Akış → Premium → Masam → Mesajlar; sağa: tersi.
+// Yatay kayan şeritler, yazı alanları, açık pencere, arama ve ekran kenarı (telefonun geri hareketi) karışmaz.
+const SEK=['akis','premium','masa','mesaj'];let kay=null;
+addEventListener('touchstart',e=>{const p=e.touches[0],t=e.target;kay=B&&e.touches.length===1&&!dlg.open&&!GA&&t.closest?.('#m')&&!t.closest('.scroll,.hlks,input,textarea,select,[contenteditable]')&&p.clientX>20&&p.clientX<innerWidth-20?{x:p.clientX,y:p.clientY,z:Date.now()}:null},{passive:true});
+addEventListener('touchend',e=>{const k=kay;kay=null;if(!k||dlg.open||cek?.ok)return;const p=e.changedTouches[0],dx=p.clientX-k.x,dy=p.clientY-k.y;if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*2||Date.now()-k.z>800)return;
+ const i=SEK.indexOf(tab==='becayis'?'akis':tab),j=i+(dx<0?1:-1);if(i<0||j<0||j>=SEK.length)return;A.tab({t:SEK[j]});
+ $('#m')?.animate?.([{transform:`translateX(${dx<0?48:-48}px)`,opacity:.3},{transform:'none',opacity:1}],{duration:230,easing:'cubic-bezier(.2,.8,.2,1)'})},{passive:true});
+addEventListener('touchcancel',()=>{kay=null});
 const cekilir=()=>oturum&&B&&!yuk;
 async function akisTaze(){const o=oda,l=await api('akis',{p_tur:o});if(o!==oda||tab!=='akis')return;const enb=L[0]?.id||0,yeni=l.filter(p=>p.id>enb&&!p.benim).length;
  if(l.length<20||l.at(-1).id>enb){L=l;bitti=l.length<20}else L=[...l,...L.filter(p=>p.id<l.at(-1).id)];
@@ -389,6 +397,8 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();kurE=e});
 // ---------- telefon bildirimi ----------
 let BA=false;const pushVar=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
 let ACY='';const git=y=>{if(y==='arama'){A.tab({t:'mesaj'});aramaBak()}else if(y==='mesaj')A.tab({t:'mesaj'});else if(y==='bildirim')A.bildirim()};
+// yeni sürüm indi: uygulama 20 sn içinde açıldıysa ve kişi bir şey yazmıyor, aramada değilse bir kez yenile
+const ACILDI=Date.now();navigator.serviceWorker?.addEventListener('message',e=>{if(e.data?.surum&&Date.now()-ACILDI<20000&&!GA&&!dlg.open&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'')){location.reload()}});
 navigator.serviceWorker?.addEventListener('message',e=>{if(!B)return;if(e.data?.ac){if(dlg.open)dlg.close();git(e.data.ac)}else if(e.data?.yenile){yokla();aramaBak()}});
 const abone=async()=>pushVar()?await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription()||null:null;
 const cihazYaz=(a,d)=>{const j=a.toJSON();return api('cihaz_ekle',{p_uc:a.endpoint,p_p256:j.keys.p256dh,p_au:j.keys.auth,p_deneme:d})};
